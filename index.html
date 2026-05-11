@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jabaro | Autonomous Security Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #0d1117;
+      --bg-card: #111827;
+      --accent-cyan: #00d4ff;
+      --accent-green: #00ff88;
+      --accent-red: #ff4444;
+      --text-primary: #f0f0f0;
+      --text-secondary: #8b949e;
+      --border: rgba(0, 212, 255, 0.2);
+      --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.3);
+      --glow-green: 0 0 20px rgba(0, 255, 136, 0.3);
+    }
+
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Rajdhani', sans-serif;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow: var(--glow-cyan);
+      font-size: 4rem;
+      color: var(--accent-cyan);
+    }
+
+    h2 {
+      font-weight: 600;
+      color: var(--accent-cyan);
+      font-size: 2.5rem;
+      text-transform: uppercase;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .tech-text {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-green);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== LAYOUT & COMPONENTS ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .btn-cyan {
+      background: rgba(0, 212, 255, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid var(--accent-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-cyan:hover {
+      background: var(--accent-cyan);
+      color: var(--bg-primary);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--text-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+    }
+
+    /* ===== SECTION 1: NAV BAR ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ===== SECTION 2: HERO ===== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      background:
+        linear-gradient(rgba(10, 10, 15, 0.1), rgba(10, 10, 15, 0.4)),
+        url('assets/robot_image.png') center/cover no-repeat;
+    }
+
+    .hero-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0.1;
+      pointer-events: none;
+      animation: gridMove 20s linear infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 15px;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid var(--accent-green);
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: var(--glow-green);
+      animation: blink 1.5s infinite;
+    }
+
+    .hero h1 {
+      margin-bottom: 5px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: var(--accent-cyan);
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+
+    /* ===== SECTION 3: OVERVIEW ===== */
+    .overview {
+      background-color: var(--bg-secondary);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .terminal-mockup {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+      height: 300px;
+    }
+
+    .terminal-header {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 10px;
+    }
+
+    .term-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .term-dot.red {
+      background: #ff5f56;
+    }
+
+    .term-dot.yellow {
+      background: #ffbd2e;
+    }
+
+    .term-dot.green {
+      background: #27c93f;
+    }
+
+    .terminal-body {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-green);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ===== SECTION 4: CAPABILITIES ===== */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      will-change: transform, opacity;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent-cyan);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: var(--border);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      color: var(--text-primary);
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== SECTION 5: MODES ===== */
+    .modes {
+      background-color: var(--bg-secondary);
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .mode-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      padding: 40px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .mode-num {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      color: rgba(0, 212, 255, 0.1);
+      font-weight: 700;
+      transition: color 0.3s ease;
+    }
+
+    .mode-card:hover {
+      background: rgba(0, 212, 255, 0.05);
+      border-color: var(--accent-cyan);
+    }
+
+    .mode-card:hover .mode-num {
+      color: var(--accent-cyan);
+    }
+
+    .mode-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      margin-top: 15px;
+    }
+
+    /* ===== SECTION 6: TECH STACK ===== */
+    .tech-stack {
+      text-align: center;
+      padding: 80px 0;
+      overflow: hidden;
+    }
+
+    .tech-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .tech-badge {
+      padding: 10px 25px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 30px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-cyan);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+      background: var(--accent-cyan);
+      color: var(--bg-primary);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* ===== SECTION 7: STATS BAR ===== */
+    .stats-bar {
+      background: var(--bg-card);
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      text-shadow: var(--glow-green);
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    /* ===== SECTION 8: ROADMAP ===== */
+    .roadmap {
+      background-color: var(--bg-secondary);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 50px auto 0;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15px;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-green));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 50px;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: all 0.6s ease;
+      will-change: transform, opacity;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-icon {
+      position: absolute;
+      left: -40px;
+      width: 30px;
+      height: 30px;
+      background: var(--bg-primary);
+      border: 2px solid var(--accent-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      z-index: 2;
+    }
+
+    .timeline-content {
+      background: var(--bg-card);
+      padding: 25px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .coming-soon {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 4px 8px;
+      background: rgba(255, 68, 68, 0.1);
+      color: var(--accent-red);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      border: 1px solid var(--accent-red);
+      border-radius: 4px;
+    }
+
+    /* ===== SECTION 9: FOOTER ===== */
+    footer {
+      background: var(--bg-primary);
+      padding: 60px 0 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+
+    .footer-left h2 {
+      margin-bottom: 10px;
+    }
+
+    .footer-center {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-center a {
+      font-family: 'Rajdhani', sans-serif;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .footer-center a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .footer-right {
+      text-align: right;
+    }
+
+    .system-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-green);
+      padding: 10px 20px;
+      border: 1px solid var(--accent-green);
+      border-radius: 30px;
+      background: rgba(0, 255, 136, 0.05);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    @keyframes gridMove {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(50px);
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0) translateX(-50%);
+      }
+
+      40% {
+        transform: translateY(-20px) translateX(-50%);
+      }
+
+      60% {
+        transform: translateY(-10px) translateX(-50%);
+      }
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 15, 0.9);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      position: relative;
+      width: 90%;
+      max-width: 900px;
+      aspect-ratio: 16/9;
+      background: #000;
+      border: 1px solid var(--accent-cyan);
+      box-shadow: var(--glow-cyan);
+      border-radius: 8px;
+      overflow: hidden;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: var(--accent-cyan);
+      font-size: 2rem;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      transition: color 0.3s;
+    }
+
+    .modal-close:hover {
+      color: var(--accent-red);
+    }
+
+    .modal-content iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+
+      .overview-grid,
+      .modes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+      }
+
+      .footer-right {
+        text-align: center;
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 15, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--accent-cyan);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+      }
+
+      .hero-btns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== SECTION 1: NAV BAR ===== -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <img src="assets/logo.png" alt="jabaro logo"
+          style="height: 50px; width: auto; margin-right: 8px; filter: drop-shadow(var(--glow-cyan));">
+        jabaro
+      </a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#modes">Modes</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#overview" class="btn btn-cyan btn-demo" style="padding: 6px 16px; font-size: 0.9rem;">Get Demo</a>
+      </div>
+      <div class="hamburger">☰</div>
+    </div>
+  </nav>
+
+  <!-- ===== SECTION 2: HERO ===== -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="status-badge tech-text">
+        <div class="dot"></div>
+        [ SYSTEM ONLINE ]
+      </div>
+      <h1>jabaro</h1>
+      <div class="hero-subtitle">Autonomous Inspection & Security Platform</div>
+      <p class="hero-desc">An advanced autonomous mobile robot built for inspection and security operations. Securing
+        the perimeter, one frame at a time.</p>
+      <div class="hero-btns">
+        <a href="#capabilities" class="btn btn-cyan">View Capabilities</a>
+        <button id="watch-demo-btn" class="btn btn-outline">Watch Demo</button>
+      </div>
+    </div>
+    <a href="#overview" class="scroll-down">↓</a>
+  </section>
+
+  <!-- ===== SECTION 3: OVERVIEW ===== -->
+  <section id="overview" class="overview">
+    <div class="container">
+      <div class="overview-grid">
+        <div class="overview-text">
+          <h2>What is jabaro?</h2>
+          <p>jabaro is a state-of-the-art autonomous mobile robot designed for mission-critical inspection and security
+            operations. It combines AI vision, facial recognition, and omni-directional mobility to ensure unmatched
+            situational awareness.</p>
+          <br>
+          <p>Equipped with a dual-controller architecture and advanced sensor arrays, jabaro can navigate complex
+            environments, track unauthorized personnel, and stream real-time telemetry securely to operators.</p>
+        </div>
+        <div class="terminal-mockup">
+          <div class="terminal-header">
+            <div class="term-dot red"></div>
+            <div class="term-dot yellow"></div>
+            <div class="term-dot green"></div>
+          </div>
+          <div class="terminal-body" id="terminal-text"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: CAPABILITIES ===== -->
+  <section id="capabilities" class="container">
+    <h2>Core Capabilities</h2>
+    <div class="capabilities-grid">
+      <div class="card">
+        <div class="card-icon">👁️</div>
+        <h3>AI Vision Detection</h3>
+        <p>YOLOv8 powered by OpenVINO for real-time human detection and instant threat analysis.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Face Recognition</h3>
+        <p>Advanced LBPH algorithm accurately distinguishes authorized staff from unauthorized intruders.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Target Tracking</h3>
+        <p>Locks onto and continuously follows a detected target while maintaining a safe standoff distance.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Mecanum Drive</h3>
+        <p>360° omni-directional movement allowing strafing and agile navigation in tight corridors.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📡</div>
+        <h3>Live Telemetry</h3>
+        <p>Low-latency UDP for motion control and WebSocket MJPEG streaming for live video feed.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Obstacle Shield</h3>
+        <p>HC-SR04 ultrasonic sensor array provides real-time distance sensing and autonomous emergency stop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: MODES ===== -->
+  <section id="modes" class="modes">
+    <div class="container">
+      <h2>Operational Modes</h2>
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div class="mode-num">01</div>
+          <h3>Manual Override</h3>
+          <p>Full operator control via WASD/QE keyboard interface for precise, remote-piloted navigation.</p>
+          <span class="mode-tag">ISR & Patrol</span>
+        </div>
+        <div class="mode-card">
+          <div class="mode-num">02</div>
+          <h3>Autonomous Patrol</h3>
+          <p>Self-navigates designated grid areas, sweeps the facility, and actively avoids dynamic obstacles.</p>
+          <span class="mode-tag">Unattended Security</span>
+        </div>
+        <div class="mode-card">
+          <div class="mode-num">03</div>
+          <h3>Follower Mode</h3>
+          <p>Tracks a specific target continuously, adjusting speed and distance to maintain a visual lock.</p>
+          <span class="mode-tag">Target Acquisition</span>
+        </div>
+        <div class="mode-card">
+          <div class="mode-num">04</div>
+          <h3>Verification Mode</h3>
+          <p>Activates facial recognition protocols at critical access points to authenticate personnel.</p>
+          <span class="mode-tag">Access Control</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: TECH STACK ===== -->
+  <section class="tech-stack container">
+    <h2>Under the Hood</h2>
+    <div class="tech-row">
+      <div class="tech-badge">YOLOv8</div>
+      <div class="tech-badge">OpenVINO</div>
+      <div class="tech-badge">LBPH</div>
+      <div class="tech-badge">Mecanum Wheels</div>
+      <div class="tech-badge">HC-SR04</div>
+      <div class="tech-badge">UDP</div>
+      <div class="tech-badge">WebSocket</div>
+      <div class="tech-badge">MJPEG</div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 7: STATS BAR ===== -->
+  <section class="stats-bar">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-num" data-target="97">0</div>
+        <div class="stat-label">Detection Accuracy %</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="50" data-prefix="<">0</div>
+        <div class="stat-label">Response Latency (ms)</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="360" data-suffix="°">0</div>
+        <div class="stat-label">Patrol Coverage</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="24" data-suffix="/7">0</div>
+        <div class="stat-label">Uptime Target</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: ROADMAP ===== -->
+  <section id="roadmap" class="roadmap">
+    <div class="container">
+      <h2>Future Evolution</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-icon">🔥</div>
+          <div class="timeline-content">
+            <h3>Thermal Imaging</h3>
+            <p>Integration of infrared sensors for fire detection, heat signature tracking, and complete night vision
+              operations.</p>
+            <span class="coming-soon">Coming Soon</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">🗺️</div>
+          <div class="timeline-content">
+            <h3>SLAM Mapping</h3>
+            <p>Advanced Simultaneous Localization and Mapping for dynamic environments and automatic return-to-base
+              charging.</p>
+            <span class="coming-soon">Coming Soon</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">🎙️</div>
+          <div class="timeline-content">
+            <h3>Audio Intercom</h3>
+            <p>Two-way encrypted voice communication allowing remote operators to challenge intruders or assist staff.
+            </p>
+            <span class="coming-soon">Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 9: FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <h2>jabaro</h2>
+          <p>"Securing the perimeter, one frame at a time."</p>
+        </div>
+        <div class="footer-center">
+          <a href="#overview">Overview</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#modes">Modes</a>
+          <a href="#roadmap">Roadmap</a>
+        </div>
+        <div class="footer-right">
+          <div class="system-status">
+            <div class="dot"></div>
+            SYSTEM ONLINE
+          </div>
+          <div class="social-links" style="margin-top: 25px; display: flex; gap: 20px; justify-content: center;">
+            <a href="https://www.facebook.com/hadj.larbi.mokdad.2025" target="_blank" style="color: var(--text-secondary); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-secondary)'">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/mkd.hadj.larbi?fbclid=IwY2xjawRufU9leHRuA2FlbQIxMABicmlkETFqdmFSSndrWFVKR0VIVkZac3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgqtGOeEBnXgQsITI2f3KhwQiw_IjJBxeZotLPVuJYRlSi9FY3oYaxZ27T_S_aem_FNJScIdkCyQZzJrcJkykmg" target="_blank" style="color: var(--text-secondary); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-secondary)'">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://wa.me/213558538085" target="_blank" style="color: var(--text-secondary); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-secondary)'">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2026 jabaro Platform. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== VIDEO MODAL ===== -->
+  <div class="modal-overlay" id="video-modal">
+    <div class="modal-content" id="video-container">
+      <div class="modal-close" id="close-modal">&times;</div>
+      <!-- Iframe is injected dynamically here to bypass strict PC blocks -->
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1.5 Mobile Menu Toggle
+      const hamburger = document.querySelector('.hamburger');
+      const navLinks = document.querySelector('.nav-links');
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+          });
+        });
+      }
+
+      // 1. Smooth Scrolling for Nav Links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // 2. Terminal Typewriter Effect
+      const logs = [
+        "[12:34:56] SYSTEM BOOT... OK",
+        "[12:34:57] YOLO v8 MODEL LOADED",
+        "[12:34:58] CAMERA FEED: ACTIVE",
+        "[12:34:59] TARGET DETECTED: PERSON (conf: 0.97)",
+        "[12:35:00] RECORDING STARTED"
+      ];
+
+      const termEl = document.getElementById('terminal-text');
+      let logIndex = 0;
+      let charIndex = 0;
+
+      function typeWriter() {
+        if (logIndex < logs.length) {
+          if (charIndex === 0) {
+            termEl.innerHTML += '<div>';
+          }
+
+          if (charIndex < logs[logIndex].length) {
+            termEl.lastChild.innerHTML += logs[logIndex].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeWriter, 30); // typing speed
+          } else {
+            charIndex = 0;
+            logIndex++;
+            setTimeout(typeWriter, 500); // delay between lines
+          }
+        }
+      }
+      // Start typing after a short delay
+      setTimeout(typeWriter, 1000);
+
+      // 3. Scroll Animations (Intersection Observer)
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+
+            // Handle Counters if this is the stats section
+            if (entry.target.classList.contains('stats-bar') && !entry.target.dataset.animated) {
+              entry.target.dataset.animated = true;
+              const counters = document.querySelectorAll('.stat-num');
+              counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const prefix = counter.getAttribute('data-prefix') || '';
+                const suffix = counter.getAttribute('data-suffix') || '';
+                const duration = 2000;
+                const step = target / (duration / 16); // 60fps
+
+                let current = 0;
+                const updateCounter = () => {
+                  current += step;
+                  if (current < target) {
+                    counter.innerText = prefix + Math.ceil(current) + suffix;
+                    requestAnimationFrame(updateCounter);
+                  } else {
+                    counter.innerText = prefix + target + suffix;
+                  }
+                };
+                updateCounter();
+              });
+            }
+          }
+        });
+      }, observerOptions);
+
+      // Observe cards
+      document.querySelectorAll('.card').forEach(card => observer.observe(card));
+      // Observe stats bar for counter animation
+      observer.observe(document.querySelector('.stats-bar'));
+      // Observe timeline items for animation
+      document.querySelectorAll('.timeline-item').forEach(item => observer.observe(item));
+
+      // 4. Video Modal Logic (Dynamic Injection Pro-Method)
+      const watchDemoBtn = document.getElementById('watch-demo-btn');
+      const videoModal = document.getElementById('video-modal');
+      const closeModal = document.getElementById('close-modal');
+      const videoContainer = document.getElementById('video-container');
+
+      if (watchDemoBtn && videoModal && closeModal && videoContainer) {
+        // Using nocookie and a fake origin to trick PC strict local file policies
+        const videoUrl = "https://www.youtube-nocookie.com/embed/Z9W5byXIiRA?autoplay=1&mute=1&rel=0&origin=https://localhost";
+
+        watchDemoBtn.addEventListener('click', () => {
+          // Dynamically create iframe ONLY on click. This ensures the browser respects the user interaction and plays the video.
+          const iframe = document.createElement('iframe');
+          iframe.id = "youtube-iframe";
+          iframe.style.width = "100%";
+          iframe.style.height = "100%";
+          iframe.style.border = "none";
+          iframe.allowFullscreen = true;
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.src = videoUrl;
+          
+          videoContainer.appendChild(iframe);
+          videoModal.classList.add('active');
+        });
+
+        const stopVideo = () => {
+          videoModal.classList.remove('active');
+          // Completely destroy the iframe to stop playback and clean up memory
+          const iframe = document.getElementById('youtube-iframe');
+          if (iframe) {
+            iframe.remove();
+          }
+        };
+
+        closeModal.addEventListener('click', stopVideo);
+
+        videoModal.addEventListener('click', (e) => {
+          if (e.target === videoModal) {
+            stopVideo();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
