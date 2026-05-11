@@ -28,6 +28,34 @@
       --glow-green: 0 0 20px rgba(0, 255, 136, 0.3);
     }
 
+    :root.light-mode {
+      --bg-primary: #f0f2f5;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --accent-cyan: #007799;
+      --accent-green: #009944;
+      --accent-red: #cc0033;
+      --text-primary: #1a1a1f;
+      --text-secondary: #505060;
+      --border: rgba(0, 119, 153, 0.2);
+      --glow-cyan: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --glow-green: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    :root.light-mode .hero {
+      background:
+        linear-gradient(rgba(240, 242, 245, 0.7), rgba(240, 242, 245, 0.9)),
+        url('assets/robot_image.png') center/cover no-repeat;
+    }
+
+    :root.light-mode .terminal-mockup {
+      background: #111;
+    }
+
+    :root.light-mode .terminal-body {
+      color: #00ff88;
+    }
+
     /* ===== RESET ===== */
     * {
       margin: 0;
@@ -789,7 +817,7 @@
         top: 70px;
         left: 0;
         width: 100%;
-        background: rgba(10, 10, 15, 0.98);
+        background: var(--bg-primary);
         backdrop-filter: blur(10px);
         flex-direction: column;
         padding: 20px 0;
@@ -843,6 +871,7 @@
         <a href="#modes">Modes</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#overview" class="btn btn-cyan btn-demo" style="padding: 6px 16px; font-size: 0.9rem;">Get Demo</a>
+        <button id="theme-toggle" class="btn btn-outline" style="padding: 4px 10px; font-size: 1.1rem; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--border);">☀️</button>
       </div>
       <div class="hamburger">☰</div>
     </div>
@@ -1084,6 +1113,19 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // 0. Theme Toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          document.documentElement.classList.toggle('light-mode');
+          if (document.documentElement.classList.contains('light-mode')) {
+            themeToggle.innerText = '🌙';
+          } else {
+            themeToggle.innerText = '☀️';
+          }
+        });
+      }
+
       // 1.5 Mobile Menu Toggle
       const hamburger = document.querySelector('.hamburger');
       const navLinks = document.querySelector('.nav-links');
